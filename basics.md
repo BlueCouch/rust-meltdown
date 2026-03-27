@@ -206,3 +206,123 @@ let my_direction = Direction::North;
 ```
 
 # Pattern Matching
+
+```rust
+// Define an enum called Shape
+enum Shape {
+    Circle(f64),  // Variant with associated data (radius)
+    Square(f64),  // Variant with associated data (side length)
+    Rectangle(f64, f64),  // Variant with associated data (width, height)
+}
+
+// Function to calculate area based on the shape
+fn calculate_area(shape: Shape) -> f64 {
+    match shape {
+        Shape::Circle(radius) => std::f64::consts::PI * radius * radius,
+        Shape::Square(side_length) => side_length * side_length,
+        Shape::Rectangle(width, height) => width * height,
+    }
+}
+
+fn main() {
+    // Create instances of different shapes
+    let circle = Shape::Circle(5.0);
+    let square = Shape::Square(4.0);
+    let rectangle = Shape::Rectangle(3.0, 6.0);
+
+    // Calculate and print the areas
+    println!("Area of circle: {}", calculate_area(circle));
+    println!("Area of square: {}", calculate_area(square));
+    println!("Area of rectangle: {}", calculate_area(rectangle));
+}
+```
+
+# Error Handling
+The way rust does error handling is slightly different
+## Result Enum
+```rust
+enum Result<T, E> {
+    Ok(T),
+    Err(E),
+}
+```
+
+```rust
+use std::fs;
+
+fn main() {
+    let greeting_file_result = fs::read_to_string("hello.txt");
+
+    match greeting_file_result {
+        Ok(file_content) => {
+            println!("File read successfully: {:?}", file_content);
+        },
+        Err(error) => {
+            println!("Failed to read file: {:?}", error);
+        }
+    }
+}
+```
+
+### Unwraps
+Incase you are ok with runtime error, crashing the process while it runs if an error happens. The one can `unwrap` a `result`.
+```rust
+use std::fs;
+
+fn main() {
+    let greeting_final_result = fs::read_to_string("hello.txxt");
+    print!("{}", greeting_final_result.unwrap());
+}
+
+```
+
+# Option Enum
+Introduced to handle the concept of nullability in a safe and expressive way.
+```rust
+pub enum Option<T> {
+    None, 
+    Some(T),
+}
+
+// If you ever have a functino that shoul return an `Option`instead
+```rust
+fn find_first_a(s: String) -> Option(i32) {
+    for(index, chaacaters(in s.chars.enumerate())) {
+        if character == 'a' {
+            return Some(index as i32);
+        }
+    }
+    return None;
+}
+
+fn main() {
+    let my_string = String::from("raman");
+    match find_first_a(my_string) {
+        Some(index) => println!("The letter 'a' is found at index: {}", index);
+        None => println("The letter 'a' is not found in the string");
+    }
+}
+
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
