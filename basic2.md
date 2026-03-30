@@ -300,18 +300,36 @@ pub fn notify<T: Summary + Fix>(item: T) {
 ---
 
 # Lifetimes
+
 Generic lifetime annotation
 
 Describe a relationship b/w the lifetimes of input args, and output args.
-It says that the `return type` will be valid as long as *both the arguments are valid*
+It says that the `return type` will be valid as long as _both the arguments are valid_
 Or more technically, the shorter lifetimes is what the return type will have
 
 ```rust
-fn longest<'a>(first: &)
+fn longest<'a>(first: &'a str, second: &'a str) -> &'a str {
+    if first.len() > second.len() {
+        return first;
+    } else {
+        return second;
+    }
+}
+
+fn main() {
+    let longest_str;
+    let str1 = String::from("small");
+    // This code wont compile as the str2 has a short lifetime inside the scope
+    {
+        let str2 = String::from("longer");
+        longest_str = longest(&str1, &str2);
+    }
+    println!("The longeset string is {}", longest_str);
+}
 
 ```
 
-### Using Lifetime with Struct
+## Using Lifetime with Struct
 
 ```rust
 struct User<'a> {
@@ -325,3 +343,155 @@ fn main() {
     println!("{}", user.name);
 
 }
+```
+
+## Trait Bounds
+
+```rust
+use std::fmt::Display;
+
+fn longest_with_an_announcement<'a, T> (
+    x: &'a str,
+    y: &'a strm
+    ann: T,
+) -> &'a str
+where
+    T: Display,
+{
+    println("Announcement: {ann}");
+}
+
+// Some structs display a Debug Trait "{;?}" where as some Display Trait.
+
+```
+
+---
+
+# Multithreading
+
+In most current operating systems, an executed program's code is run in a process, and the os will manage multiple processes at once. Within a program, you can also have independent parts that run simultaneously. The features that run these independent parts are called _threads_. For example, a web server could have multiple threads so that it could respond to more than one request at the same time.
+
+```rust
+use std::thread;
+use std::time::Duration;
+
+fn main() {
+    thread::spawn(|| {
+        for i in 1..10 {
+            println!("number {i} from spawned thread!");
+            thread::sleep(Duration::from_millis(1));
+        }
+    })
+
+    for i in 1..100 {
+        println!("number {i} from main thread");
+        thread::sleep(Duration::from_millis(1));
+    }
+}
+```
+
+Awaiting the thread to finish. Before running the iteration on the main thread
+
+```rust
+use std::thread;
+use std::time::Duration;
+
+fn main() {
+    let sum = 0;
+    let handle = thread::spawn(|| {
+        for i in 1..19 {
+            println!("hi {i} from spawned thread");
+            thread::sleep(Duration::from_millis(1));
+        }
+    })
+
+    handle.join().unwrap();
+    
+    for i in 1..5 {
+        println!("Hi number {i} from the main thread");
+        thread::sleep(Duration::from_millis(1));
+    }
+}
+```
+## Using move Closures with threads
+We'll often use the `move` keywod with closures passed to `thread::spawn` because the closure will then take ownership of the values it uses from the environment, thus transferring ownership of those values from one thread to another.
+
+
+```rust 
+use std::thread;
+
+fn main() {
+    let v = vec![1, 2, 4];
+
+    // The code won't compile, becauses we are 'moving' v to the spawned thredad. It can not be used in the main thread naymore
+    // So we move v to the spawned thread and by using the keyword move we make it compile
+    let handle = thread::spawn(move || {
+        println!("Here's a vector: {v:?}");
+    })
+
+    handle.join().unwrap();
+}
+```
+
+---
+# Message parsing
+One increasingly popular approach to ensuring safe concurerncy is *messagee passing*, where threads or actors communicate by sending each other messages containing data. 
+
+To accomplish message-sending concurrency, Rust's standard library provides an implementation of *channels*. A channel is a general programming concept by which data is sent from one thread to another.
+
+A channel has two halves: A transmitter and a receiver. The transmitter half is the upstream location where you put rubber ducks into the river, and the receiver half is where the rubber duck ends up downstream. 
+One part of your code calls methods on the transmitter with the data you want to send, and another part checks the receiving end for arriving messages.
+A channel is said to be closed if either the transmitter or receiver half is dropped.
+
+**Multiple producer Single Consumer**
+
+```rust 
+use std::sync::mpsc;
+use std::thread;
+
+fn main() {
+    let {tx, rx} = mpsc::channel();
+
+    thread::spawn(move || {
+        let val = String::from("hi");
+        tx.send(val).unwrap();
+    })
+
+    let received = rx.recv().unwrap();
+    println!("Got: {received}");
+}
+```
+Write the code that finds the sum from 1 - 10^8. Use threads to make sure you use all cores of your machine. 
+
+```rust
+use std::sync::mpsc;
+use std::thread;
+
+fn main() {
+    let (tx, rx) = mpsc::channel();
+
+    for i in 0..10 {
+        let producer = tx.clone();
+        thread::spawn(move || {
+            let mut ans: u64 = 0;
+            for j in 0..1000000000 {
+                ans = ans + (i * 1000000 + j)
+            }
+            producer.send(ans).unwrap();
+        })
+    }
+
+    drop(tx);
+
+    let mut ans: u64 = 0;
+    for val in rx {
+        ans = ans + val;
+        println!("found value");
+    }
+    println!("Ans is {}", ans);
+}
+
+
+# Rust macros
+# Rust Async/await and tokio
+# Rust Futures
