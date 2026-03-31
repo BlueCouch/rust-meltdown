@@ -490,8 +490,6 @@ fn main() {
     }
     println!("Ans is {}", ans);
 }
+```
+---
 
-
-# Rust macros
-# Rust Async/await and tokio
-# Rust Futures
