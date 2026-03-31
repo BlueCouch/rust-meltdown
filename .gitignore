@@ -1,0 +1,15 @@
+target/
+
+.env
+
+Cargo.lock
+
+# Compress Project ignore
+compress/compress/Cargo.lock
+        compress/compress/target/.rustc_info.json
+        compress/compress/target/debug/.cargo-lock
+        compress/compress/target/flycheck0/stderr
+        compress/compress/target/flycheck0/stdout
+
+# 🧪 Cargo / build system artifacts
+**/target/
