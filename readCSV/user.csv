@@ -1,0 +1,13 @@
+id,name,email,age,country,signup_date,is_active,balance
+1,Aarav Sharma,aarav.sharma@example.com,28,India,2023-01-15,true,1050.75
+2,Emma Johnson,emma.j@example.com,34,USA,2022-11-03,false,250.00
+3,Liam Wong,liam.wong@example.com,22,Canada,2024-06-21,true,0.00
+4,Sophia Martinez,sophia.m@example.com,45,Spain,2021-09-10,true,9999.99
+5,Noah Kim,noah.kim@example.com,31,South Korea,2023-03-05,false,-150.50
+6,Olivia Brown,olivia.b@example.com,27,UK,2022-07-19,true,320.40
+7,William Garcia,will.g@example.com,38,Mexico,2020-12-25,false,780.00
+8,Ava Patel,ava.patel@example.com,29,India,2024-02-14,true,150.25
+9,James Smith,james.smith@example.com,50,USA,2019-05-30,true,5000.00
+10,Isabella Rossi,isabella.r@example.com,33,Italy,2023-08-08,false,60.60
+11,Empty Fields,, ,Germany,2023-10-01,true,
+12,Special Char,"John, Doe",john.doe@example.com,40,Australia,2022-04-01,true,123.45
